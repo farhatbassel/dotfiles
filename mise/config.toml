@@ -33,7 +33,7 @@ atuin = "latest"
 
 [tasks."setup:zsh"]
 description = "Install Oh My Zsh, shell suggestions, syntax highlighting, and the prompt"
-run = "sh {{ mise_config_dir | dirname | quote }}/zsh/setup.sh"
+run = "sh {{ mise_config_dir | dirname | quote }}/setup.sh"
 
 [tasks.setup-copilot]
 description = "Restore global tools"

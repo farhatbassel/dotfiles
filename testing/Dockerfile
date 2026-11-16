@@ -27,7 +27,6 @@ COPY --chown=dotfiles:dotfiles . .
 
 RUN mise install \
     && mise run setup:zsh \
-    && git clone --depth 1 https://github.com/tmux-plugins/tpm.git "$HOME/.tmux/plugins/tpm" \
     && mkdir -p "$HOME/projects"
 
 RUN pnpm --dir copilot install --frozen-lockfile --ignore-scripts \

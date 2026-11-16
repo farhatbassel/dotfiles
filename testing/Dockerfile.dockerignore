@@ -3,8 +3,8 @@
 !mise/
 !mise/config.toml
 !mise/mise.lock
+!setup.sh
 !zsh/
-!zsh/setup.sh
 !zsh/p10k.zsh
 !nvim/
 !nvim/**
