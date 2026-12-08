@@ -100,6 +100,15 @@ return {
           --
           -- When you move your cursor, the highlights will be cleared (the second autocommand).
           local client = vim.lsp.get_client_by_id(event.data.client_id)
+
+          -- angularls and graphql duplicate ts_ls references; let ts_ls answer in TS/JS buffers
+          if client and (client.name == 'graphql' or client.name == 'angularls') then
+            local ft = vim.bo[event.buf].filetype
+            if ft ~= 'html' and ft ~= 'htmlangular' and ft ~= 'graphql' then
+              client.server_capabilities.referencesProvider = false
+            end
+          end
+
           if client and client.server_capabilities.documentHighlightProvider then
             vim.api.nvim_create_autocmd({ 'CursorHold', 'CursorHoldI' }, {
               buffer = event.buf,
@@ -158,8 +167,8 @@ return {
             },
           },
         },
+        rust_analyzer = {},
         -- pyright = {},
-        -- rust_analyzer = {},
         -- ... etc. See `:help lspconfig-all` for a list of all the pre-configured LSPs
         --
         -- Some languages (like typescript) have entire language plugins that can be useful:
