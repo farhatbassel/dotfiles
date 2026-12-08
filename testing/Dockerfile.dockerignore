@@ -10,8 +10,6 @@
 !nvim/**
 !tmux/
 !tmux/tmux.conf
-!tmux-powerline/
-!tmux-powerline/config.sh
 !copilot/
 !copilot/package.json
 !copilot/pnpm-lock.yaml
