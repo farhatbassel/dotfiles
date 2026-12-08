@@ -7,7 +7,7 @@ return {
     config = function()
       local treesitter = require 'nvim-treesitter'
       treesitter.setup {}
-      treesitter.install { 'bash', 'c', 'html', 'lua', 'markdown', 'markdown_inline', 'vim', 'vimdoc', 'graphql', 'typescript', 'tsx', 'javascript', 'json', 'css', 'scss', 'yaml', 'regex' }
+      treesitter.install { 'bash', 'c', 'html', 'lua', 'markdown', 'markdown_inline', 'vim', 'vimdoc', 'graphql', 'typescript', 'tsx', 'javascript', 'json', 'css', 'scss', 'yaml', 'regex', 'angular' }
 
       vim.api.nvim_create_autocmd('FileType', {
         group = vim.api.nvim_create_augroup('kickstart-treesitter', { clear = true }),

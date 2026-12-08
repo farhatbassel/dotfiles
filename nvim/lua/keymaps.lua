@@ -56,7 +56,6 @@ vim.keymap.set('n', '<C-d>', '<C-d>zz')
 vim.keymap.set('n', '<C-u>', '<C-u>zz')
 vim.keymap.set('n', 'n', 'nzzzv')
 vim.keymap.set('n', 'N', 'Nzzzv')
-vim.keymap.set('n', '<leader>nh', ':nohl<CR>', { desc = '[N]o [H]ighlight' })
 
 -- greatest remap ever
 vim.keymap.set('x', '<leader>p', [["_dP]], { desc = '[P]aste keeping yanked' })
@@ -85,6 +84,8 @@ vim.keymap.set('n', '<leader>x', '<cmd>!chmod +x %<CR>', { silent = true, desc =
 vim.keymap.set('n', '<leader>db', ':DBUI<CR>', { silent = true, desc = 'Open [D]ata[B]ase UI' })
 
 vim.g.ftplugin_sql_omni_key = '<C-J>'
+
+vim.keymap.set('n', '<leader>cr', '<cmd>lsp restart<CR>', { desc = '[C]ode: [R]estart LSP clients' })
 
 vim.keymap.set('n', '<leader>so', function()
   vim.cmd 'so'
