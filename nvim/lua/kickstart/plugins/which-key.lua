@@ -24,9 +24,12 @@ return {
       require('which-key').add {
         { '<leader>c', group = '[C]ode' },
         { '<leader>g', group = '[G]it' },
+        { '<leader>l', group = '[L]ists (Trouble)' },
         { '<leader>s', group = '[S]earch' },
         { '<leader>u', group = '[U]I toggles' },
         { '<leader>w', group = '[W]orkspace' },
+        { ']d', desc = 'Next diagnostic' },
+        { '[d', desc = 'Previous diagnostic' },
       }
     end,
   },
