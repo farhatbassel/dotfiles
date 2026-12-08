@@ -21,14 +21,13 @@ return {
       require('which-key').setup()
 
       -- Document existing key chains
-      -- require('which-key').register {
-      --   { '<leader>c', group = '[C]ode' },
-      --   { '<leader>d', group = '[D]ocument' },
-      --   { '<leader>r', group = '[R]ename' },
-      --   { '<leader>s', group = '[S]earch' },
-      --   { '<leader>w', group = '[W]orkspace' },
-      --   { '<leader>g', group = '[G]it' },
-      -- }
+      require('which-key').add {
+        { '<leader>c', group = '[C]ode' },
+        { '<leader>g', group = '[G]it' },
+        { '<leader>s', group = '[S]earch' },
+        { '<leader>u', group = '[U]I toggles' },
+        { '<leader>w', group = '[W]orkspace' },
+      }
     end,
   },
 }

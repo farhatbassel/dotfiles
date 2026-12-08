@@ -73,17 +73,26 @@ vim.diagnostic.config {
   },
 }
 
--- vim: ts=2 sts=2 sw=2 et
+-- Run eslint --fix first, then the formatter, so the two never race on save
 vim.api.nvim_create_autocmd('BufWritePre', {
-  pattern = { '*.tsx', '*.ts', '*.jsx', '*.js' },
-  callback = function()
-    if vim.fn.exists(':LspEslintFixAll') == 2 then
-      vim.cmd 'LspEslintFixAll'
-    elseif vim.fn.exists(':EslintFixAll') == 2 then
-      vim.cmd 'EslintFixAll'
+  group = vim.api.nvim_create_augroup('FixAndFormatOnSave', { clear = true }),
+  callback = function(args)
+    local ft = vim.bo[args.buf].filetype
+    local eslint_fts = { typescript = true, typescriptreact = true, javascript = true, javascriptreact = true }
+    local format_fts = { typescript = true, javascript = true, html = true, lua = true, css = true, scss = true }
+
+    if eslint_fts[ft] then
+      if vim.fn.exists ':LspEslintFixAll' == 2 then
+        vim.cmd 'LspEslintFixAll'
+      elseif vim.fn.exists ':EslintFixAll' == 2 then
+        vim.cmd 'EslintFixAll'
+      end
+    end
+
+    if format_fts[ft] then
+      require('conform').format { bufnr = args.buf, timeout_ms = 3000, lsp_format = 'fallback' }
     end
   end,
-  group = vim.api.nvim_create_augroup('MyAutocmdsJavaScriptFormatting', { clear = true }),
 })
 
 vim.api.nvim_create_autocmd('BufWritePost', {
@@ -91,3 +100,5 @@ vim.api.nvim_create_autocmd('BufWritePost', {
   command = 'lua vim.diagnostic.setloclist({ severity = vim.diagnostic.severity.ERROR} )',
   group = vim.api.nvim_create_augroup('ShowErrorOnSave', {}),
 })
+
+-- vim: ts=2 sts=2 sw=2 et

@@ -5,7 +5,7 @@ return {
   ---@type snacks.Config
   opts = {
     bigfile = { enabled = true },
-    picker = { hidden = true },
+    picker = { enabled = false },
     dashboard = { enabled = true },
     indent = { enabled = true },
     input = { enabled = true },

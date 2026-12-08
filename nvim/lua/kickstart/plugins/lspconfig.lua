@@ -72,11 +72,11 @@ return {
 
           -- Fuzzy find all the symbols in your current document.
           --  Symbols are things like variables, functions, types, etc.
-          map('<leader>ds', require('telescope.builtin').lsp_document_symbols, '[D]ocument [S]ymbols')
+          map('<leader>ds', require('fzf-lua').lsp_document_symbols, '[D]ocument [S]ymbols')
 
           -- Fuzzy find all the symbols in your current workspace
           --  Similar to document symbols, except searches over your whole project.
-          map('<leader>ws', require('telescope.builtin').lsp_dynamic_workspace_symbols, '[W]orkspace [S]ymbols')
+          map('<leader>ws', require('fzf-lua').lsp_live_workspace_symbols, '[W]orkspace [S]ymbols')
 
           -- Rename the variable under your cursor
           --  Most Language Servers support renaming across files, etc.
@@ -92,7 +92,7 @@ return {
 
           -- WARN: This is not Goto Definition, this is Goto Declaration.
           --  For example, in C this would take you to the header
-          map('gD', vim.lsp.buf.definition, '[G]oto [D]eclaration')
+          map('gD', vim.lsp.buf.declaration, '[G]oto [D]eclaration')
 
           -- The following two autocommands are used to highlight references of the
           -- word under your cursor when your cursor rests there for a little while.
@@ -101,11 +101,19 @@ return {
           -- When you move your cursor, the highlights will be cleared (the second autocommand).
           local client = vim.lsp.get_client_by_id(event.data.client_id)
 
-          -- angularls and graphql duplicate ts_ls references; let ts_ls answer in TS/JS buffers
-          if client and (client.name == 'graphql' or client.name == 'angularls') then
-            local ft = vim.bo[event.buf].filetype
-            if ft ~= 'html' and ft ~= 'htmlangular' and ft ~= 'graphql' then
-              client.server_capabilities.referencesProvider = false
+          -- graphql duplicates ts_ls references in TS/JS buffers
+          if client and client.name == 'graphql' and vim.bo[event.buf].filetype ~= 'graphql' then
+            client.server_capabilities.referencesProvider = false
+          end
+
+          -- angularls also answers for TS and covers template usages, so it takes over
+          -- references and rename from ts_ls in Angular projects (no duplicates)
+          if client and (client.name == 'angularls' or client.name == 'ts_ls') then
+            if #vim.lsp.get_clients { bufnr = event.buf, name = 'angularls' } > 0 then
+              for _, ts in ipairs(vim.lsp.get_clients { bufnr = event.buf, name = 'ts_ls' }) do
+                ts.server_capabilities.referencesProvider = false
+                ts.server_capabilities.renameProvider = false
+              end
             end
           end
 
@@ -152,6 +160,10 @@ return {
         jsonls = {},
         roslyn_ls = {},
         ts_ls = {
+          init_options = {
+            maxTsServerMemory = 8192,
+            disableAutomaticTypingAcquisition = true,
+          },
           settings = {
             typescript = {
               preferences = {

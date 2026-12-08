@@ -70,7 +70,9 @@ vim.keymap.set({ 'n', 'v' }, '<leader>d', [["_d]], { desc = '[D]elete into Clipb
 vim.keymap.set('i', '<C-c>', '<Esc>', { desc = '[E]sc' })
 
 vim.keymap.set('n', 'Q', '<nop>')
-vim.keymap.set('n', '<leader>f', vim.lsp.buf.format, { desc = '[F]ormat' })
+vim.keymap.set('n', '<leader>f', function()
+  require('conform').format { async = true, lsp_format = 'fallback' }
+end, { desc = '[F]ormat' })
 
 vim.keymap.set('n', '<C-n>', '<cmd>cnext<CR>zz')
 vim.keymap.set('n', '<C-p>', '<cmd>cprev<CR>zz')
@@ -78,17 +80,15 @@ vim.keymap.set('n', '<leader>k', '<cmd>lnext<CR>zz')
 vim.keymap.set('n', '<leader>j', '<cmd>lprev<CR>zz')
 
 vim.keymap.set('n', '<leader>ra', [[:%s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left><Left>]], { desc = '[R]ename [A]ll in file' })
-vim.keymap.set('n', '<leader>x', '<cmd>!chmod +x %<CR>', { silent = true, desc = 'Make e[X]etucable' })
+vim.keymap.set('n', '<leader>x', '<cmd>!chmod +x %<CR>', { silent = true, desc = 'Make e[X]ecutable' })
 
-vim.keymap.set('n', '<leader>db', ':DBUI<CR>', { silent = true, desc = 'Open [D]azy [B]it' })
-
-vim.keymap.set({ 'n', 'v' }, '<leader>]', ':Gen<CR>', { desc = '[G]enerate' })
+vim.keymap.set('n', '<leader>db', ':DBUI<CR>', { silent = true, desc = 'Open [D]ata[B]ase UI' })
 
 vim.g.ftplugin_sql_omni_key = '<C-J>'
 
 vim.keymap.set('n', '<leader>so', function()
   vim.cmd 'so'
-end, { desc = '[S]hout [O]ut' })
+end, { desc = '[S]ource current file' })
 -- [[ Basic Autocommands ]]
 --  See `:help lua-guide-autocommands`
 
@@ -99,7 +99,7 @@ vim.api.nvim_create_autocmd('TextYankPost', {
   desc = 'Highlight when yanking (copying) text',
   group = vim.api.nvim_create_augroup('kickstart-highlight-yank', { clear = true }),
   callback = function()
-    vim.highlight.on_yank()
+    vim.hl.on_yank()
   end,
 })
 
