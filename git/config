@@ -1,0 +1,7 @@
+[color "diff"]
+	new = "#94e2d5"
+	old = "#eba0ac"
+	meta = "#89b4fa"
+	frag = "#cba6f7"
+	func = "#f5c2e7"
+	commit = "#f9e2af"
