@@ -96,7 +96,18 @@ vim.api.nvim_create_autocmd('BufWritePre', {
 
     if format_fts[ft] then
       require('conform').format { bufnr = args.buf, timeout_ms = 3000, lsp_format = 'fallback' }
+    elseif vim.bo[args.buf].buftype == '' and ft ~= 'markdown' then
+      -- Everything else just gets trailing whitespace trimmed (markdown uses it for line breaks)
+      require('conform').format { bufnr = args.buf, formatters = { 'trim_whitespace' }, lsp_format = 'never' }
     end
+  end,
+})
+
+vim.api.nvim_create_autocmd('FileType', {
+  group = vim.api.nvim_create_augroup('SpellMarkdown', { clear = true }),
+  pattern = 'markdown',
+  callback = function()
+    vim.opt_local.spell = true
   end,
 })
 
