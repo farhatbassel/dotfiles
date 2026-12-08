@@ -60,7 +60,9 @@ vim.diagnostic.config {
   virtual_text = {
     source = 'if_many',
     spacing = 2,
+    current_line = false,
   },
+  virtual_lines = { current_line = true },
   signs = true,
   underline = true,
   update_in_insert = false,
