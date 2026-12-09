@@ -3,9 +3,7 @@ return {
   dependencies = { 'nvim-tree/nvim-web-devicons' },
   config = function()
     if not vim.g.fzf_lua_server then
-      vim.g.fzf_lua_server = vim.fn.serverstart(
-        vim.fn.stdpath('run') .. '/fzf-lua-' .. vim.fn.getpid()
-      )
+      vim.g.fzf_lua_server = vim.fn.serverstart(vim.fn.stdpath 'run' .. '/fzf-lua-' .. vim.fn.getpid())
     end
 
     local builtin = require 'fzf-lua'
@@ -53,11 +51,39 @@ return {
       builtin.files { cwd = vim.fn.stdpath 'config' }
     end, { desc = '[S]earch [N]eovim files' })
 
+    vim.keymap.set('n', '<leader>sm', function()
+      builtin.files {
+        prompt = 'Node modules> ',
+        cmd = "rg --files --hidden --no-ignore -g '!**/.git/**' -g '**/node_modules/**'",
+      }
+    end, { desc = '[S]earch node [M]odules' })
+
+    vim.keymap.set('n', '<leader>si', function()
+      builtin.files {
+        prompt = 'Files (including ignored)> ',
+        cmd = "rg --files --hidden --no-ignore -g '!**/.git/**' -g '!**/node_modules/**'",
+      }
+    end, { desc = '[S]earch files including [I]gnored (no node_modules)' })
+
+    vim.keymap.set('n', '<leader>sH', function()
+      local root = vim.fs.root(vim.fn.getcwd(), '.git') or vim.fn.getcwd()
+      local ignore_file = root .. '/.nvimignore'
+      local cmd = 'rg --files --hidden --no-ignore'
+      if vim.fn.filereadable(ignore_file) == 1 then
+        cmd = cmd .. ' --ignore-file ' .. vim.fn.shellescape(ignore_file)
+      end
+      builtin.files {
+        cwd = root,
+        prompt = 'Hidden files> ',
+        cmd = cmd .. [[ -g '!**/.git/**' -g '!**/node_modules/**' -g '!.nvimignore' | rg '(^|/)\.[^/]']],
+      }
+    end, { desc = '[S]earch [H]idden files only' })
+
     vim.keymap.set('n', '<leader>se', function()
       builtin.files {
-        cmd = "rg --files -g '.env'",
-        rg_opts = [[--color=never --files -g]],
+        prompt = 'Environment files> ',
+        cmd = "rg --files --hidden --no-ignore -g '!**/.git/**' -g '!**/node_modules/**' -g '.env' -g '.env.*'",
       }
-    end, { desc = '[S]earch [F]iles' })
+    end, { desc = '[S]earch [E]nvironment files' })
   end,
 }
