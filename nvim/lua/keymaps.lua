@@ -75,6 +75,27 @@ end, { desc = '[F]ormat' })
 
 vim.keymap.set('n', '<C-n>', '<cmd>cnext<CR>zz')
 vim.keymap.set('n', '<C-p>', '<cmd>cprev<CR>zz')
+vim.keymap.set('n', '<leader>L', function()
+  require('custom.checks').lint()
+end, { desc = 'Project [L]int -> Trouble' })
+vim.keymap.set('n', '<leader>lq', function()
+  require('custom.checks').toggle 'lint'
+end, { desc = 'Toggle project lint list (Trouble)' })
+vim.keymap.set('n', '<leader>M', function()
+  require('custom.checks').build()
+end, { desc = 'Project build ([M]ake) -> Trouble' })
+vim.keymap.set('n', '<leader>lm', function()
+  require('custom.checks').toggle 'build'
+end, { desc = 'Toggle project build list (Trouble)' })
+vim.api.nvim_create_user_command('LintStop', function()
+  require('custom.checks').stop 'lint'
+end, { desc = 'Stop project lint (kill run + re-lint on save)' })
+vim.api.nvim_create_user_command('LintFresh', function()
+  require('custom.checks').lint { fresh = true }
+end, { desc = 'Project lint ignoring the ESLint cache' })
+vim.api.nvim_create_user_command('BuildStop', function()
+  require('custom.checks').stop 'build'
+end, { desc = 'Stop project build' })
 vim.keymap.set('n', '<leader>k', '<cmd>lnext<CR>zz')
 vim.keymap.set('n', '<leader>j', '<cmd>lprev<CR>zz')
 

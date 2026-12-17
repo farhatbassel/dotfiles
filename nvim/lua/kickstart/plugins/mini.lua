@@ -29,7 +29,9 @@ return {
       -- cursor location to LINE:COLUMN
       ---@diagnostic disable-next-line: duplicate-set-field
       statusline.section_location = function()
-        return '%2l:%-2v'
+        local checks = package.loaded['custom.checks']
+        local s = checks and checks.status() or ''
+        return (s ~= '' and (s .. ' ') or '') .. '%2l:%-2v'
       end
 
       local diff = require 'mini.diff'
